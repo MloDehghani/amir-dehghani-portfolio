@@ -45,7 +45,13 @@ export function Projects() {
                 </span>
               </div>
               <h3 dir="ltr" className="mt-5 text-2xl font-bold text-ink">
-                {project.name}
+                {url ? (
+                  <a href={url} target="_blank" rel="noopener noreferrer" className="hover:text-accent">
+                    {project.name}
+                  </a>
+                ) : (
+                  project.name
+                )}
               </h3>
               {summary ? (
                 <p className="mt-4 text-sm leading-7 text-muted sm:text-base sm:leading-8">

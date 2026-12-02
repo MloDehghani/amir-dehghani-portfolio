@@ -153,7 +153,7 @@ export function ResumeView() {
                   <article key={project.name} className="keep">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                       <h3 dir="ltr" className="text-[15px] font-bold">
-                        {project.name}
+                        {url ? <a href={url}>{project.name}</a> : project.name}
                       </h3>
                       <p className="text-xs text-muted">
                         <bdi dir="ltr">{t(project.role, locale)}</bdi>
