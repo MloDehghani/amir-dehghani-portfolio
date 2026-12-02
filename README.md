@@ -1,36 +1,132 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# پرتفولیو امیر حسین دهقانی
 
-## Getting Started
+وب‌سایت رزومه شخصی دوزبانه (فارسی و انگلیسی) برای معرفی یک Senior Full Stack Developer. خروجی پروژه ایستا است و بدون سرور اختصاصی روی GitHub Pages منتشر می‌شود.
 
-First, run the development server:
+## اجرای محلی
+
+نسخه Node.js باید ۲۰ یا جدیدتر باشد.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+سپس `http://localhost:3000` را باز کنید.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+ساخت نسخه استاتیک:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+خروجی در پوشه `out` قرار می‌گیرد. برای پیش‌نمایش همان خروجی:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npx serve out
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## ویرایش اطلاعات
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+همه اطلاعات رزومه، پروژه‌ها، راه‌های تماس و متن‌های رابط در این فایل است:
 
-## Deploy on Vercel
+`src/data/resume.ts`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+نام دانشگاه کارشناسی ارشد را در فیلد `school` همان مقطع وارد کنید. اگر `fa` و `en` خالی بمانند، نام دانشگاه نشان داده نمی‌شود.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+بعد از هر ویرایش، زبان فارسی و انگلیسی را در سایت بررسی کنید. عنوان‌ها و توضیح‌ها برای هر دو زبان جدا ذخیره شده‌اند.
+
+## زبان، تم و رزومه PDF
+
+- سوییچ `فا / EN` زبان و جهت صفحه را بین فارسی (راست‌به‌چپ) و انگلیسی عوض می‌کند.
+- دکمه کنار آن حالت روشن و تیره را عوض می‌کند.
+- انتخاب زبان و تم در مرورگر ذخیره می‌شود.
+- «مشاهده رزومه» صفحه چاپی را باز می‌کند.
+- «چاپ / ذخیره PDF» همان صفحه را باز می‌کند و پنجره چاپ را نشان می‌دهد.
+- در پنجره چاپ، مقصد را **Save as PDF** بگذارید و **Headers and footers** را خاموش کنید.
+- متن PDF قابل انتخاب و جست‌وجو است، چون از HTML ساخته می‌شود نه از تصویر.
+
+فونت Vazirmatn هنگام build از Google Fonts گرفته و داخل خروجی قرار می‌گیرد. بازدیدکننده برای دیدن فونت به `fonts.googleapis.com` وصل نمی‌شود.
+
+## ساختار
+
+```text
+src/data/resume.ts          اطلاعات رزومه و متن‌های رابط
+src/components              بخش‌های قابل استفاده مجدد
+src/app/page.tsx            صفحه اصلی
+src/app/resume/page.tsx     رزومه قابل چاپ
+src/app/globals.css         تم، چاپ و فونت
+next.config.ts              خروجی استاتیک و basePath
+.github/workflows/deploy.yml  ساخت و انتشار خودکار
+```
+
+اگر بعداً فایلی به `public` اضافه کردید، در کامپوننت‌ها با تابع `asset()` از `src/lib/utils.ts` به آن آدرس بدهید تا در GitHub Pages مسیرش درست بماند. لینک‌های داخلی را با `next/link` بسازید تا `basePath` خودکار اعمال شود.
+
+## انتشار روی GitHub Pages
+
+پروژه از Static Export در Next.js استفاده می‌کند و به سرور Node در زمان اجرا نیاز ندارد.
+
+### ۱. ساخت مخزن
+
+1. در GitHub یک مخزن **عمومی** بسازید. GitHub Pages رایگان برای مخزن خصوصی در پلن رایگان شخصی در دسترس نیست.
+2. نام مخزن را یادداشت کنید. مثلاً `amir-dehghani-portfolio`.
+3. اگر نام مخزن دقیقاً `USERNAME.github.io` باشد، سایت روی ریشه دامنه منتشر می‌شود. در غیر این صورت آدرس `https://USERNAME.github.io/REPO/` خواهد بود.
+
+### ۲. فرستادن کد
+
+در پوشه پروژه:
+
+```bash
+git add .
+git commit -m "Add bilingual portfolio"
+git branch -M main
+git remote add origin https://github.com/USERNAME/REPO.git
+git push -u origin main
+```
+
+اگر remote از قبل وجود دارد، فقط `git push` کافی است.
+
+### ۳. فعال کردن Pages
+
+1. در مخزن، **Settings** و سپس **Pages** را باز کنید.
+2. در **Build and deployment**، مقدار **Source** را روی **GitHub Actions** بگذارید.
+3. فایل `.github/workflows/deploy.yml` با هر push به شاخه `main` یا `master` سایت را می‌سازد و منتشر می‌کند.
+4. از زبانه **Actions** وضعیت کار Deploy to GitHub Pages را ببینید.
+5. بعد از موفقیت، آدرس سایت در همان صفحه Actions و نیز در Settings → Pages نمایش داده می‌شود.
+
+نیازی نیست `basePath` را دستی وارد کنید. ورک‌فلو آن را تنظیم می‌کند:
+
+- مخزن `USERNAME.github.io`: بدون پیشوند مسیر
+- هر مخزن دیگر: پیشوند `/نام-مخزن`
+
+همین مقدار روی فایل‌های `/_next`، فونت و آیکون هم اعمال می‌شود. تصاویر `next/image` در این پروژه غیرفعال و `unoptimized` هستند تا با خروجی استاتیک سازگار بمانند.
+
+### ۴. به‌روزرسانی
+
+بعد از تغییر رزومه یا ظاهر:
+
+```bash
+git add .
+git commit -m "Update resume"
+git push
+```
+
+انتشار دوباره خودکار انجام می‌شود. یکی دو دقیقه بعد صفحه را با refresh سخت بررسی کنید.
+
+### دامنه شخصی (اختیاری)
+
+در Settings → Pages یک custom domain وارد کنید و DNS را طبق راهنمای GitHub تنظیم کنید. در این حالت هم ورک‌فلو همان خروجی استاتیک را منتشر می‌کند.
+
+## بررسی قبل از معرفی
+
+- نام، تلفن، ایمیل و لینک HolistiCare را در هر دو زبان امتحان کنید.
+- صفحه را در عرض موبایل و دسکتاپ ببینید.
+- از صفحه رزومه یک PDF ذخیره کنید و مطمئن شوید حروف فارسی به هم چسبیده‌اند و بخش‌ها وسط صفحه پاره نشده‌اند.
+- SellGuru و Codi AI لینک عمومی ندارند و در سایت هم لینک ساخته نشده است.
+
+## اسکریپت‌ها
+
+| دستور | کار |
+| --- | --- |
+| `npm run dev` | اجرای محلی |
+| `npm run build` | ساخت خروجی استاتیک در `out` |
+| `npm run lint` | بررسی ESLint |
