@@ -265,6 +265,7 @@ export const projects = [
   },
   {
     name: "Codi AI",
+    url: "https://codie.ai/",
     role: {
       fa: "Front-End Developer",
       en: "Front-End Developer",
