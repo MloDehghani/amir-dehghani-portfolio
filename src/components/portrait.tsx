@@ -15,7 +15,7 @@ export function Portrait({
   if (!framed) {
     return (
       <Image
-        src="/portrait.jpg?v=color"
+        src="/portrait.jpg"
         alt={alt}
         width={631}
         height={630}
@@ -28,7 +28,7 @@ export function Portrait({
   return (
     <span className={cn("relative block shrink-0 overflow-hidden", className)}>
       <Image
-        src="/portrait.jpg?v=color"
+        src="/portrait.jpg"
         alt={alt}
         fill
         sizes="72px"
